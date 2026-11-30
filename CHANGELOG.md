@@ -1,13 +1,14 @@
 # Changelog
 
-## 2026-11-30 — Search and AI discoverability (release in progress)
+## 2026-11-30 — Search and AI discoverability
 
 - Give the homepage a descriptive product/category title and a meta description covering cash-flow forecasting and scenario exploration.
 - Record the live indexing baseline, staged implementation plan, acceptance checks, and separate publication/indexing milestones in [search discoverability](docs/SEARCH_DISCOVERABILITY.md).
 - Add a visible product explanation and linked how-to/FAQ guide, a public-page sitemap, robots sitemap declaration, and accurate WebApplication structured data.
 - Consolidate www and explicit index.html URLs with permanent Apache redirects and canonical navigation. Include public discovery files in packaging/deployment allowlists.
-- Publication and live verification are recorded below once complete; search-engine indexing remains a separate external milestone.
-- Validation: project syntax/link checks and all JavaScript regressions passed; the 23-file web package includes the guide, robots file, and sitemap. PHP checks require CI because PHP is unavailable locally.
+- Published via [PR #59](https://github.com/vibe-coding-milan/am-i-going-broke/pull/59), release `f8484cc`, and deployed November 30, 2026 using the guarded deployment script after a successful preview. [CI passed](https://github.com/vibe-coding-milan/am-i-going-broke/actions/runs/46505838610), including 175 JavaScript executions, 61 PHP service assertions, and eight shared plan-contract cases.
+- Live verification: all 23 frontend files match the release over HTTPS; sitemap URLs return 200; permanent redirects preserve paths/query strings. Isolated desktop/320px/390px light/dark checks passed examples, balance persistence, help navigation, no-JavaScript public copy, and no page errors or horizontal overflow.
+- Search Console inspection/submission remains pending because the signed-in browser was inaccessible on the locked Mac. Robots advertises the live sitemap; actual indexing and AI citations remain unconfirmed.
 
 ## 2026-10-28 — Prepare shared modules for future app packaging
 

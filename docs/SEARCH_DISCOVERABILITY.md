@@ -20,12 +20,12 @@ Each step receives local verification and a recorded result. Source changes, dep
 
 | Step | Work | Status |
 | --- | --- | --- |
-| 1 | Descriptive homepage title and meta description in the initial HTML | Complete locally; checks passed; not deployed |
-| 2 | Visible product explanation and linked how-to/FAQ content, readable without JavaScript | Complete locally; browser checks passed |
-| 3 | Sitemap, robots declaration, and explicit build/deployment inclusion | Complete locally |
-| 4 | Consistent canonical links and permanent redirects for duplicate homepage URLs | Implemented; live verification pending |
-| 5 | Accurate application structured data matching public copy; verify AI crawler access | Implemented; actual crawler visitation remains external |
-| 6 | Deploy verified changes; inspect live URLs and submit the sitemap in Search Console | Pending |
+| 1 | Descriptive homepage title and meta description in the initial HTML | Deployed; metadata verified live |
+| 2 | Visible product explanation and linked how-to/FAQ content, readable without JavaScript | Deployed; browser checks passed live |
+| 3 | Sitemap, robots declaration, and explicit build/deployment inclusion | Deployed; files verified live |
+| 4 | Consistent canonical links and permanent redirects for duplicate homepage URLs | Deployed; permanent redirects verified live |
+| 5 | Accurate application structured data matching public copy; verify AI crawler access | Deployed; public user-agent fetches passed; actual visitation remains external |
+| 6 | Deploy verified changes; inspect live URLs and submit the sitemap in Search Console | Deployment/live checks complete; Search Console inspection/submission pending |
 
 ## Step 1: homepage metadata
 
@@ -33,7 +33,7 @@ The homepage title is now “Am I Going Broke? — Cash Flow Forecast Calculator
 
 Verify the source and generated package contain exactly one nonempty title and description, and the expected canonical. Run `npm run check` and `npm run build:web`. A search engine may choose a different displayed title or snippet; metadata does not guarantee indexing or ranking.
 
-Publication status: local source only; no deployment or Search Console submission performed.
+Initial step-1 checkpoint: local source only at that time. The full release is now deployed as recorded below. Search Console submission remains pending.
 
 Verification on November 30, 2026:
 
@@ -46,7 +46,7 @@ Verification on November 30, 2026:
 
 - Public explanations must describe actual capabilities and be accessible through ordinary links. Check desktop and narrow-screen presentation when visible content changes.
 - Sitemap entries must be canonical public pages returning 200. Keep private data, API endpoints, and authorization callbacks out of the sitemap. Robots rules do not replace server access controls.
-- Preserve crawling for public resources needed to understand the pages. Review the existing hosted robots file before replacing it; it is currently separate from the repository.
+- Preserve crawling for public resources needed to understand the pages. Review the existing hosted robots file before replacing it; the initial baseline file was supplied separately from the repository.
 - Review permanent redirects against the real Apache configuration, preserving paths and query strings and avoiding loops or changes to OAuth callbacks.
 - OAI-SearchBot controls OpenAI search discovery; GPTBot training permission is independent. PerplexityBot is for Perplexity search. Verify hosting security rules and actual crawler logs where available; a successful request with a spoofed user agent does not prove a real crawler can connect.
 - Search Console URL Inspection must establish the canonical homepage's actual index status. After deployment, submit the sitemap and request indexing as appropriate. Record observations without promising inclusion or citations.
@@ -68,6 +68,22 @@ Hosting inspection found no existing `.htaccess` or physical robots file in the 
 
 The web package includes 23 public frontend files; Apache configuration is excluded from the portable frontend and explicitly included in website deployment. Deployment also includes the guide, robots file, and sitemap, with required-file checks and HTTP smoke checks. Server-only configuration and existing backup handling remain in place.
 
-Release validation and publication results will be appended after checks and live verification. Search Console inspection/submission and actual search-engine indexing are separate from successful deployment.
+Search Console inspection/submission and actual search-engine indexing are separate from successful deployment.
 
-Local release checks passed on November 30, 2026: syntax, 95 local link checks, and 175 JavaScript test executions (including 53 application/scheduling cases in each of two time zones). The 23-file frontend package builds successfully. Isolated Chromium checks at 320px, 390px, and 1440px passed in light and dark themes: fictional example entry, personal balance persistence after reload, guide navigation, correct guide canonical, no horizontal overflow, and no page script errors. With JavaScript disabled, homepage explanatory text, guide navigation, and FAQ content remain accessible. Homepage JSON-LD parses as WebApplication. Desktop/light guide and narrow/dark homepage screenshots were visually reviewed. PHP checks remain required in CI.
+Local release checks passed on November 30, 2026: syntax, 95 local link checks, and 175 JavaScript test executions (including 53 application/scheduling cases in each of two time zones). The 23-file frontend package builds successfully. Isolated Chromium checks at 320px, 390px, and 1440px passed in light and dark themes: fictional example entry, personal balance persistence after reload, guide navigation, correct guide canonical, no horizontal overflow, and no page script errors. With JavaScript disabled, homepage explanatory text, guide navigation, and FAQ content remain accessible. Homepage JSON-LD parses as WebApplication. Desktop/light guide and narrow/dark homepage screenshots were visually reviewed. PHP checks subsequently passed in CI as recorded below.
+
+## Publication and live verification — November 30, 2026
+
+- Merged [PR #59](https://github.com/vibe-coding-milan/am-i-going-broke/pull/59) as release `f8484cc42718d41374024ff806e0493ca8003061` after [CI run 46505838610](https://github.com/vibe-coding-milan/am-i-going-broke/actions/runs/46505838610) passed. CI included 175 JavaScript test executions, PHP syntax checks, 61 Drive service assertions, and eight shared plan-contract cases. Service tests use simulated Google responses.
+- The staged local Git tree exactly matched the published release tree. The existing guarded deployment script was run in preview mode, showing exactly eight public files to add/replace, then in deploy mode with private backups. This release was deployed through the script using the existing local private configuration, rather than by dispatching a GitHub Actions deployment run.
+- All 23 public frontend files match the released bytes over HTTPS. All four sitemap destinations return 200 directly; the sitemap is served as application/xml and robots.txt as text/plain with its sitemap declaration.
+- Live www-host and explicit index.html redirects return 301, preserve query strings, and retain nested guide paths. The canonical homepage returns 200 without a redirect loop.
+- Homepage requests using Googlebot, bingbot, OAI-SearchBot, PerplexityBot, ChatGPT-User, and Perplexity-User user agents return 200 with the public explanatory text. These requests verify ordinary user-agent handling, not access from providers' real IP ranges or actual indexing.
+- Isolated production Chromium checks at 320px, 390px, and 1440px in both themes passed examples, personal-balance persistence, help navigation, and no horizontal overflow or page errors. Explanatory text and FAQ navigation remain available without JavaScript. Production desktop/light homepage and narrow/dark guide screenshots were visually reviewed. Tests used fictional local data and did not authorize Drive or modify personal cloud plans.
+- Local screenshot, preview/deployment logs, and verification output are retained in ignored operational storage. They are not published as website content.
+
+## Remaining search-engine acceptance
+
+Search Console URL Inspection and explicit sitemap submission were not performed: access to the signed-in browser was unavailable because the Mac was locked. The live robots file advertises the sitemap for automatic discovery. Once signed-in access is available, submit `https://amigoingbroke.me/sitemap.xml`, inspect the canonical homepage and guide, review the original report's affected URLs, and request indexing where appropriate. Existing duplicate/redirect exclusions can remain expected after consolidation.
+
+Actual crawler visitation, index inclusion, search appearance, and AI citations remain unconfirmed. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
