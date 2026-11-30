@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Search and AI discoverability (release in progress)
+
+- Give the homepage a descriptive product/category title and a meta description covering cash-flow forecasting and scenario exploration.
+- Record the live indexing baseline, staged implementation plan, acceptance checks, and separate publication/indexing milestones in [search discoverability](docs/SEARCH_DISCOVERABILITY.md).
+- Add a visible product explanation and linked how-to/FAQ guide, a public-page sitemap, robots sitemap declaration, and accurate WebApplication structured data.
+- Consolidate www and explicit index.html URLs with permanent Apache redirects and canonical navigation. Include public discovery files in packaging/deployment allowlists.
+- Publication and live verification are recorded below once complete; search-engine indexing remains a separate external milestone.
+- Validation: project syntax/link checks and all JavaScript regressions passed; the 23-file web package includes the guide, robots file, and sitemap. PHP checks require CI because PHP is unavailable locally.
+
 ## 2026-10-28 — Prepare shared modules for future app packaging
 
 - Extract forecasting/scheduling, ledger/chart data, plan normalization/backups and local persistence into reusable modules while preserving existing date, financial and version-3 data behavior.

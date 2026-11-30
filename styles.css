@@ -2997,3 +2997,9 @@ button:disabled { opacity: .45; cursor: default; }
 }
 
 #sync-settings-status:empty { display: none; }
+
+/* Public product information remains readable without the interactive app. */
+.app-explainer { line-height: 1.65; }
+.app-explainer h2 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.app-explainer p { max-width: 76ch; margin: 12px 0 0; }
+.app-explainer a { color: var(--primary); text-underline-offset: 3px; }

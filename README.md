@@ -4,6 +4,8 @@ A cash-flow forecasting app by Milan Mijatovic. See how upcoming income and expe
 
 **[Use the app](https://amigoingbroke.me/)** · [Report a problem](https://github.com/vibe-coding-milan/am-i-going-broke/issues) · [Changelog](./CHANGELOG.md)
 
+[How it works and FAQ](https://amigoingbroke.me/how-it-works.html) explains payment schedules, examples, backups, and optional Drive sync. Public discovery resources and release verification are recorded in [search discoverability](docs/SEARCH_DISCOVERABILITY.md).
+
 ## What it does
 
 - Projects future balances from your starting cash balance.

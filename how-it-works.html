@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="canonical" href="https://amigoingbroke.me/how-it-works.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how to forecast cash flow, plan recurring payments, explore examples, and save your plan with Am I Going Broke?."
+    />
+    <title>How It Works &amp; FAQ | Am I Going Broke?</title>
+    <script>
+      (function () {
+        var key = "cash-flow-projector-theme-preference";
+        var stored = null;
+        var resolved = "dark";
+
+        try {
+          stored = window.localStorage.getItem(key);
+        } catch (error) {
+          stored = null;
+        }
+
+        if (stored === "light" || stored === "dark") {
+          resolved = stored;
+        } else if (window.matchMedia) {
+          resolved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+
+        document.documentElement.setAttribute("data-theme", resolved);
+      })();
+    </script>
+    <link rel="icon" href="./assets/logo-icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261130-search-r1" />
+  </head>
+  <body>
+    <main class="policy-shell">
+      <header class="policy-header">
+        <a class="policy-brand" href="./">
+          <img src="./assets/logo-icon.svg" alt="" width="36" height="36" />
+          <span>Am I Going Broke?</span>
+        </a>
+        <h1>How it works</h1>
+        <p class="policy-updated">Cash-flow forecasting and frequently asked questions · Updated November 30, 2026</p>
+      </header>
+      <nav class="policy-toc" aria-label="Page contents">
+        <a href="#getting-started">Getting started</a> · <a href="#payments">Payments</a> · <a href="#scenarios">Scenarios</a> · <a href="#saving">Saving your plan</a> · <a href="#faq">FAQ</a>
+      </nav>
+      <article class="panel policy-page">
+        <section id="getting-started">
+          <h2>Forecast your future cash balance</h2>
+          <p>Am I Going Broke? is a personal cash-flow forecasting app by Milan Mijatovic. It projects how upcoming income and expenses may affect your cash balance, helping you see potential shortfalls and plan for gaps between paychecks or contracts.</p>
+          <ol>
+            <li>Open the forecast and choose Try an example to explore a fictional plan, or enter your current balance in Cash today.</li>
+            <li>Add income and expenses using the dates money actually reaches or leaves your account.</li>
+            <li>Choose a forecast period, review the projected balance chart and Transactions, and adjust your assumptions as circumstances change.</li>
+          </ol>
+          <p><a href="./">Open the cash-flow forecast</a></p>
+        </section>
+        <section id="payments">
+          <h2>Plan recurring income, bills, and one-time expenses</h2>
+          <p>Add paychecks, rent, card payments, transfers, and major one-time expenses. Recurring payments support weekly, every-two-week, and monthly schedules, with optional start dates, end dates, and occurrence limits.</p>
+          <p>For contract or seasonal work, use separate income rules for each paid period to represent an unpaid gap. Start and end dates are inclusive; the recurring schedule determines the actual payment dates within those bounds.</p>
+          <p>Use the account payment date for credit cards. If routine purchases are included in your expected card payment, entering those purchases individually too would count the expense twice.</p>
+        </section>
+        <section id="scenarios">
+          <h2>Explore examples and different scenarios</h2>
+          <p>The app includes eight editable fictional examples. Try different forecast periods to see how upcoming payments affect each story. Choose Start my own plan when you are ready to enter your own cash and payments.</p>
+          <p>Explore alternatives by excluding individual payments and reviewing the chart and detailed ledger. Configurable financial cushion targets help you see when projected cash approaches your chosen limits.</p>
+          <p>Examples remain fictional when edited. They cannot be downloaded or uploaded to Drive as personal plans.</p>
+        </section>
+        <section id="saving">
+          <h2>Save and move your plan between devices</h2>
+          <p>Your personal plan saves in your browser. Clearing browser storage can remove it, and a different browser or device has separate local storage. Use Data to download a backup and import it later.</p>
+          <p>Optional Google Drive sync connects through Data → Google Drive. You can retrieve an existing plan or enable automatic sync. Wait for pending changes to finish before switching devices; conflicting edits are preserved for review.</p>
+          <p>Drive transfers pass through the app’s server-backed connection to Google. Downloaded backups contain readable financial information. See the <a href="./privacy.html">Privacy Policy</a> for data handling and storage details.</p>
+        </section>
+        <section id="faq">
+          <h2>Frequently asked questions</h2>
+          <h3>Does the app connect to my bank?</h3>
+          <p>No. You enter your own cash balance, income, and expenses. The app does not retrieve or verify bank transactions.</p>
+          <h3>How accurate is the forecast?</h3>
+          <p>The forecast depends on the dates and amounts you enter. Missing payments or changed income will change the real outcome. Periodically update Cash today to your actual balance and review upcoming payments.</p>
+          <h3>Can I plan for irregular income?</h3>
+          <p>Yes. Use one-time payments or separate recurring rules for different paid periods, including optional end dates or occurrence limits. Model unpaid gaps by leaving those periods without an income rule.</p>
+          <h3>Do I need Google Drive?</h3>
+          <p>No. You can use the forecast with browser storage and downloadable personal-plan backups. Google Drive is optional.</p>
+          <h3>Can I use the forecast without JavaScript?</h3>
+          <p>The interactive calculator requires JavaScript. This guide and the public product explanation are readable without it.</p>
+          <h3>Is this financial advice?</h3>
+          <p>No. This is a personal planning tool and does not provide financial, legal, or tax advice. Read the <a href="./terms.html">Terms of Service</a> for its limitations.</p>
+        </section>
+      </article>
+      <nav class="policy-return" aria-label="Related pages"><a href="./">Back to forecast</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></nav>
+    </main>
+  </body>
+</html>

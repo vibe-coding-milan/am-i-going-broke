@@ -1,0 +1,8 @@
+# Keep duplicate URLs on the established HTTPS, non-www origin.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.amigoingbroke\.me$ [NC]
+RewriteRule ^ https://amigoingbroke.me%{REQUEST_URI} [R=301,L,NE]
+
+# Match an explicit request, not Apache's internal DirectoryIndex resolution.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://amigoingbroke.me/ [R=301,L]

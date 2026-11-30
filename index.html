@@ -6,7 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- One Drive connection: server-backed automatic sync. -->
     <meta name="google-drive-sync-endpoint" content="/api/drive-sync.php" />
-    <title>amigoingbroke.me</title>
+    <title>Am I Going Broke? — Cash Flow Forecast Calculator</title>
+    <meta
+      name="description"
+      content="Forecast your cash balance with recurring income, bills, and one-time expenses. Explore cash-flow scenarios with Am I Going Broke?, a personal planning tool."
+    />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Am I Going Broke?",
+  "url": "https://amigoingbroke.me/",
+  "description": "A personal cash-flow forecasting tool for projecting cash balances from recurring income, bills, and one-time expenses.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web browser",
+  "browserRequirements": "Requires JavaScript for interactive forecasts.",
+  "creator": {
+    "@type": "Person",
+    "name": "Milan Mijatovic"
+  }
+}
+    </script>
     <script>
       (function () {
         var key = "cash-flow-projector-theme-preference";
@@ -41,7 +61,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261028-sync-review-icon-r1" />
+    <link rel="stylesheet" href="./styles.css?v=20261130-search-r1" />
     <link rel="stylesheet" href="./styles/projection-answer.css?v=usability-20261018-r2" />
   </head>
   <body>
@@ -291,10 +311,19 @@
         <p id="transaction-count" class="transaction-count"></p>
       </section>
 
+      <section class="panel app-explainer" aria-labelledby="about-app-title">
+        <h2 id="about-app-title">Plan ahead with a cash-flow forecast</h2>
+        <p>Am I Going Broke? projects your cash balance from the income, bills, and one-time expenses you enter. See when money may get tight, explore different scenarios, and plan for gaps between paychecks or contracts.</p>
+        <p>Try a fictional example, or start with Cash today and add your payments. Your plan saves in this browser; downloadable backups and optional Google Drive sync help you keep it across devices.</p>
+        <p><a href="./how-it-works.html">How it works and frequently asked questions</a></p>
+        <p class="muted">Forecasts depend on your inputs. This personal planning tool does not connect to banks or verify transactions.</p>
+      </section>
+
       <footer class="app-footer">
         <p>Vibe coded by Milan Mijatovic.</p>
-        <nav class="footer-links" aria-label="Legal">
+        <nav class="footer-links" aria-label="Help and policies">
           <a href="mailto:milan@mijatovic.com">Contact Milan Mijatovic</a>
+          <a href="./how-it-works.html">How it works</a>
           <a href="./privacy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Service</a>
         </nav>
