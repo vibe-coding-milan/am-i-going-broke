@@ -28,4 +28,6 @@ The original development history has a verified private recovery copy. Its locat
 
 ## Product backlog
 
+The staged [search discoverability work](SEARCH_DISCOVERABILITY.md) records implementation and verification separately from deployment and search-engine indexing.
+
 Completed changes are recorded in the [changelog](../CHANGELOG.md). Current proposals and acceptance results live in [GitHub issues](https://github.com/vibe-coding-milan/am-i-going-broke/issues); older planning documents are historical records, not a parallel backlog. [Issue #54](https://github.com/vibe-coding-milan/am-i-going-broke/issues/54) tracks proposed mobile/desktop preparation, [#55](https://github.com/vibe-coding-milan/am-i-going-broke/issues/55) tracks document cleanup, and [#25](https://github.com/vibe-coding-milan/am-i-going-broke/issues/25) coordinates device/accessibility acceptance. The [cleanup inventory](./CLEANUP.md) records retired project files.

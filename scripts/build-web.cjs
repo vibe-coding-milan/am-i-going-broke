@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const entryFiles = [
-  "index.html", "privacy.html", "terms.html", "styles.css", "app.js",
+  "index.html", "how-it-works.html", "privacy.html", "terms.html", "robots.txt", "sitemap.xml", "styles.css", "app.js",
   "forecastCore.js", "planData.js", "planRepository.js", "browserPlatform.js", "driveServiceClient.js",
   "projectionHealth.js", "driveSync.js", "driveSyncUI.js",
   "assets/logo-icon.svg", "assets/logo-icon-light.svg",

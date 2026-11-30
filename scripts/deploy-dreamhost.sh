@@ -30,16 +30,16 @@ staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 
 # Only tracked public app files are eligible. Never upload the repository itself.
-git ls-files -z -- index.html privacy.html terms.html styles.css app.js forecastCore.js planData.js planRepository.js browserPlatform.js driveServiceClient.js projectionHealth.js driveSync.js driveSyncUI.js assets components content styles api/drive-sync.php server/DriveSyncService.php server/.htaccess |
+git ls-files -z -- .htaccess robots.txt sitemap.xml index.html how-it-works.html privacy.html terms.html styles.css app.js forecastCore.js planData.js planRepository.js browserPlatform.js driveServiceClient.js projectionHealth.js driveSync.js driveSyncUI.js assets components content styles api/drive-sync.php server/DriveSyncService.php server/.htaccess |
   while IFS= read -r -d '' file; do
     case "$file" in
-      *.html|*.css|*.js|*.svg|*.png|*.jpg|*.jpeg|*.webp|*.ico|*.woff|*.woff2|api/drive-sync.php|server/DriveSyncService.php|server/.htaccess) ;;
+      .htaccess|robots.txt|sitemap.xml|*.html|*.css|*.js|*.svg|*.png|*.jpg|*.jpeg|*.webp|*.ico|*.woff|*.woff2|api/drive-sync.php|server/DriveSyncService.php|server/.htaccess) ;;
       *) echo "Unexpected file in public directories: $file" >&2; exit 1 ;;
     esac
     mkdir -p "$staging/$(dirname "$file")"
     cp "$file" "$staging/$file"
   done
-for file in index.html privacy.html terms.html styles.css app.js forecastCore.js planData.js planRepository.js browserPlatform.js driveServiceClient.js projectionHealth.js driveSync.js driveSyncUI.js; do
+for file in .htaccess robots.txt sitemap.xml index.html how-it-works.html privacy.html terms.html styles.css app.js forecastCore.js planData.js planRepository.js browserPlatform.js driveServiceClient.js projectionHealth.js driveSync.js driveSyncUI.js; do
   test -s "$staging/$file"
 done
 
@@ -60,9 +60,9 @@ fi
 rsync "${options[@]}" -e "$transport" "$staging/" "$destination:$website/"
 
 if [[ "$mode" == deploy ]]; then
-  for page in '' privacy.html terms.html; do
+  for page in '' how-it-works.html privacy.html terms.html robots.txt sitemap.xml; do
     curl --fail --silent --show-error --retry 2 --max-time 30 \
       "https://amigoingbroke.me/$page?deployment=$release" -o /dev/null
   done
-  echo 'Deployment finished; the homepage, privacy page, and terms page responded successfully.'
+  echo 'Deployment finished; public pages, robots.txt, and sitemap.xml responded successfully.'
 fi

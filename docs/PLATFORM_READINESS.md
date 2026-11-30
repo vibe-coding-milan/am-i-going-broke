@@ -28,7 +28,7 @@ The small inline theme bootstrap still reads the existing theme key before paint
 
 Run `npm run build:web` to recreate ignored `dist/` from an explicit frontend file/asset allowlist. The command needs Node.js 24 and no dependency installation. It copies existing files without bundling, rewriting HTML or changing their contents. Do not edit generated output.
 
-`dist/` contains `index.html`, the current policies, scripts, styles and assets. It excludes PHP, private configuration, tests, documentation and operational backups. Current website publication still uses the guarded DreamHost script, now including all required shared modules. Creating the package does not deploy it.
+`dist/` contains `index.html`, the how-to/FAQ guide, policies, robots file, sitemap, scripts, styles and assets. Apache `.htaccess` rules are website-only deployment configuration and are excluded from this portable frontend package. It excludes PHP, private configuration, tests, documentation and operational backups. Current website publication still uses the guarded DreamHost script, now including all required shared modules. Creating the package does not deploy it.
 
 The package is a structural starting point, not a standalone native or fully offline app: fonts are still external, and the existing Drive endpoint is relative to its website origin. A local static preview needs an unavailable/mock service; it cannot execute PHP. Browser checks use fictional data and simulated service responses in isolated contexts.
 
