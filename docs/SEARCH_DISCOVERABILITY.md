@@ -86,4 +86,35 @@ Local release checks passed on November 30, 2026: syntax, 95 local link checks, 
 
 Search Console URL Inspection and explicit sitemap submission were not performed: access to the signed-in browser was unavailable because the Mac was locked. The live robots file advertises the sitemap for automatic discovery. Once signed-in access is available, submit `https://amigoingbroke.me/sitemap.xml`, inspect the canonical homepage and guide, review the original report's affected URLs, and request indexing where appropriate. Existing duplicate/redirect exclusions can remain expected after consolidation.
 
-Actual crawler visitation, index inclusion, search appearance, and AI citations remain unconfirmed. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
+Verified crawler visitation is recorded below. Index inclusion, search appearance, and AI citations remain unconfirmed. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
+
+## Crawler and search baseline — November 30, 2026, 20:51 UTC
+
+A follow-up review checked the available domain access logs without changing the application or hosting configuration. Ten log files yielded 718 unique parsed requests after deduplicating overlapping rotated logs. Available HTTPS logs cover November 23–30, with a separate older HTTP log from April 27; this is a limited retained-log sample, not continuous coverage since April. The last parsed request was November 30 at 20:47 UTC.
+
+Crawler identification requires both the claimed user agent and a matching IP in the provider's published ranges, retrieved at review time. Raw IP addresses and filtered request evidence remain private in ignored operational storage. Queries, referrers, and ordinary visitor records were not included in the exported crawler evidence. Matching current ranges is evidence of provider origin, not proof of indexing.
+
+| Crawler | Verified requests | Observed result |
+| --- | --- | --- |
+| Googlebot | 10 | Nine 200 responses and one 304. Requested robots.txt six times, plus privacy.html, index.html, and two icon resources. Last verified request: November 30 at 10:03 UTC, before deployment. |
+| OAI-SearchBot | 1 | Retrieved robots.txt with HTTP 200 on November 30 at 20:43 UTC, after the 20:30 UTC deployment. No verified content-page fetch was observed in this sample. |
+| bingbot | 0 | No IP-verified visit observed in the retained sample. |
+| PerplexityBot | 0 | No IP-verified visit observed in the retained sample. |
+| ChatGPT-User / Perplexity-User | 0 | No IP-verified visit observed in the retained sample. |
+
+There were additional user-agent claims that did not match the providers' published IP ranges. These include the earlier synthetic access tests and are excluded from the verified counts. No verified Googlebot request occurred after this deployment in the reviewed sample. OpenAI's post-deployment robots fetch establishes access to the updated discovery instructions, not that its search index has ingested the homepage, guide, or sitemap. Missing verified visits do not establish a crawler block.
+
+A public web-search check for `site:amigoingbroke.me` and the quoted domain plus cash returned no results through the available search tool at this checkpoint. This is a search baseline only: it does not establish Google's or Bing's complete index state and does not provide impressions or ranking data. Those require the relevant webmaster reports.
+
+The signed-in browser remained inaccessible on the locked Mac. The owner confirmed they were still away and requested completion of the available checks. Search Console URL Inspection, inspection of the original report's affected URLs, explicit sitemap submission, and search-performance review therefore remain pending. No browser authentication or search-engine submission was performed.
+
+Verification sources:
+
+- [Google request verification](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) and [common crawler IP ranges](https://developers.google.com/static/crawling/ipranges/common-crawlers.json)
+- [Bingbot IP ranges](https://www.bing.com/toolbox/bingbot.json)
+- [OpenAI search crawler IP ranges](https://openai.com/searchbot.json) and [user-fetcher IP ranges](https://openai.com/chatgpt-user.json)
+- [Perplexity crawler IP ranges](https://www.perplexity.ai/perplexitybot.json) and [user-fetcher IP ranges](https://www.perplexity.ai/perplexity-user.json)
+
+### Next comparison
+
+Once signed-in access is available, submit the sitemap and save Search Console's homepage/guide index status, selected canonical, and current impressions/clicks. Compare a later retained-log sample for verified post-deployment page and sitemap fetches. Then review search impressions and actual retrieval/citations before expanding content. No recurring automation or monitoring schedule has been created.

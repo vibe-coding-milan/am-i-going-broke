@@ -9,6 +9,7 @@
 - Published via [PR #59](https://github.com/vibe-coding-milan/am-i-going-broke/pull/59), release `f8484cc`, and deployed November 30, 2026 using the guarded deployment script after a successful preview. [CI passed](https://github.com/vibe-coding-milan/am-i-going-broke/actions/runs/46505838610), including 175 JavaScript executions, 61 PHP service assertions, and eight shared plan-contract cases.
 - Live verification: all 23 frontend files match the release over HTTPS; sitemap URLs return 200; permanent redirects preserve paths/query strings. Isolated desktop/320px/390px light/dark checks passed examples, balance persistence, help navigation, no-JavaScript public copy, and no page errors or horizontal overflow.
 - Search Console inspection/submission remains pending because the signed-in browser was inaccessible on the locked Mac. Robots advertises the live sitemap; actual indexing and AI citations remain unconfirmed.
+- Follow-up log review verified 10 Googlebot requests before deployment and one OAI-SearchBot robots.txt fetch after deployment using published IP ranges. No verified Bing/Perplexity visit was observed in the retained sample. Record the limited search/log baseline and outstanding webmaster checks in the discoverability notes; no further website changes were needed.
 
 ## 2026-10-28 — Prepare shared modules for future app packaging
 
