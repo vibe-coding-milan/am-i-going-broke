@@ -24,8 +24,8 @@ Each step receives local verification and a recorded result. Source changes, dep
 | 2 | Visible product explanation and linked how-to/FAQ content, readable without JavaScript | Deployed; browser checks passed live |
 | 3 | Sitemap, robots declaration, and explicit build/deployment inclusion | Deployed; files verified live |
 | 4 | Consistent canonical links and permanent redirects for duplicate homepage URLs | Deployed; permanent redirects verified live |
-| 5 | Accurate application structured data matching public copy; verify AI crawler access | Deployed; public user-agent fetches passed; actual visitation remains external |
-| 6 | Deploy verified changes; inspect live URLs and submit the sitemap in Search Console | Deployment/live checks complete; Search Console inspection/submission pending |
+| 5 | Accurate application structured data matching public copy; verify AI crawler access | Deployed; public access and verified crawler visits recorded below |
+| 6 | Deploy verified changes; inspect live URLs and submit the sitemap in Search Console | Complete; sitemap accepted and URLs inspected December 1; crawl requests accepted |
 
 ## Step 1: homepage metadata
 
@@ -82,11 +82,11 @@ Local release checks passed on November 30, 2026: syntax, 95 local link checks, 
 - Isolated production Chromium checks at 320px, 390px, and 1440px in both themes passed examples, personal-balance persistence, help navigation, and no horizontal overflow or page errors. Explanatory text and FAQ navigation remain available without JavaScript. Production desktop/light homepage and narrow/dark guide screenshots were visually reviewed. Tests used fictional local data and did not authorize Drive or modify personal cloud plans.
 - Local screenshot, preview/deployment logs, and verification output are retained in ignored operational storage. They are not published as website content.
 
-## Remaining search-engine acceptance
+## Search-engine acceptance
 
-Search Console URL Inspection and explicit sitemap submission were not performed: access to the signed-in browser was unavailable because the Mac was locked. The live robots file advertises the sitemap for automatic discovery. Once signed-in access is available, submit `https://amigoingbroke.me/sitemap.xml`, inspect the canonical homepage and guide, review the original report's affected URLs, and request indexing where appropriate. Existing duplicate/redirect exclusions can remain expected after consolidation.
+Initial November 30 checkpoint: Search Console access was unavailable on the locked Mac. These signed-in steps were completed December 1 as recorded below. The live robots file also advertises the sitemap for automatic discovery.
 
-Verified crawler visitation is recorded below. Index inclusion, search appearance, and AI citations remain unconfirmed. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
+Verified crawler visitation is recorded below. Updated-page recrawling, guide index inclusion, and AI citations remain unconfirmed; December 1 Search Console evidence confirms the homepage is indexed and records an earlier search impression. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
 
 ## Crawler and search baseline — November 30, 2026, 20:51 UTC
 
@@ -117,4 +117,19 @@ Verification sources:
 
 ### Next comparison
 
-Once signed-in access is available, submit the sitemap and save Search Console's homepage/guide index status, selected canonical, and current impressions/clicks. Compare a later retained-log sample for verified post-deployment page and sitemap fetches. Then review search impressions and actual retrieval/citations before expanding content. No recurring automation or monitoring schedule has been created.
+Once signed-in access is available, submit the sitemap and save Search Console's homepage/guide index status, selected canonical, and current impressions/clicks. Compare a later retained-log sample for verified post-deployment page and sitemap fetches. Then review search impressions and actual retrieval/citations before expanding content. No monitoring schedule existed at this baseline checkpoint. A single follow-up was subsequently scheduled for December 3 at 10 AM America/New_York.
+
+## Search Console completion — December 1, 2026
+
+Completed in the existing verified domain property while signed into the owner's Workspace account:
+
+- Submitted `https://amigoingbroke.me/sitemap.xml`. Search Console shows Success, submitted and last read December 1, 2026, with four discovered pages and zero videos.
+- Inspected `https://amigoingbroke.me/`. Google reports “URL is on Google” and “Page is indexed.” Crawl and indexing are allowed, the last recorded fetch was successful, and the user-declared and Google-selected canonical both identify the inspected HTTPS root URL. The recorded smartphone crawl was November 21, 2026 at 4:56:57 AM as displayed in the browser, before the discoverability release. The sitemap is associated with this URL.
+- Requested updated homepage indexing. The live-page eligibility check completed, and Google confirmed “Indexing requested” and addition to a priority crawl queue.
+- Inspected `https://amigoingbroke.me/how-it-works.html`. Google has discovered it through the sitemap but reports “Discovered - currently not indexed,” with no prior crawl or indexed canonical available. Requested indexing; the live eligibility check completed and Google again confirmed addition to the priority crawl queue. Acceptance of this request does not confirm guide indexing.
+- Reviewed both original exclusion categories. The November 26 report snapshot lists one alternate canonical page, `https://amigoingbroke.me/index.html` (last crawled November 23), and one redirected page, `http://amigoingbroke.me/` (last crawled November 21). These are expected variants of the indexed HTTPS root. No Validate Fix action was started because these exclusions are intentional; the explicit index.html URL now also redirects following the release.
+- Recorded the Performance report's displayed Web (text) baseline: zero clicks, one impression, 0% CTR, and average position 3. The selected preset was three months; the chart's available dates were October 27–November 29, 2026. Query detail showed no data. A single impression is too little evidence for meaningful ranking or traffic conclusions.
+
+The aggregate page-indexing snapshot was last updated November 26 and showed three indexed pages and two excluded pages, so it predates the new guide. Sitemap submission and individual inspection results are more current than that aggregate snapshot. No website code or hosting change was necessary during this session.
+
+The December 3 follow-up should check for a new homepage crawl, the guide entering the index, further verified content/sitemap fetches, and updated performance evidence. Search Console submission and original-notice investigation are now complete. AI citations and future index decisions remain external outcomes.
