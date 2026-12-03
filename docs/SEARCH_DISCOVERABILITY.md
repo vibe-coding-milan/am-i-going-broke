@@ -86,7 +86,7 @@ Local release checks passed on November 30, 2026: syntax, 95 local link checks, 
 
 Initial November 30 checkpoint: Search Console access was unavailable on the locked Mac. These signed-in steps were completed December 1 as recorded below. The live robots file also advertises the sitemap for automatic discovery.
 
-Verified crawler visitation is recorded below. Updated-page recrawling, guide index inclusion, and AI citations remain unconfirmed; December 1 Search Console evidence confirms the homepage is indexed and records an earlier search impression. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
+Verified crawler visitation is recorded below. December 3 Search Console evidence below confirms post-release homepage recrawling and guide index inclusion. AI citations remain unconfirmed; search-performance evidence is still minimal. Physical-device and real-account Drive authorization/transfer acceptance are outside these isolated browser checks.
 
 ## Crawler and search baseline — November 30, 2026, 20:51 UTC
 
@@ -133,3 +133,41 @@ Completed in the existing verified domain property while signed into the owner's
 The aggregate page-indexing snapshot was last updated November 26 and showed three indexed pages and two excluded pages, so it predates the new guide. Sitemap submission and individual inspection results are more current than that aggregate snapshot. No website code or hosting change was necessary during this session.
 
 The December 3 follow-up should check for a new homepage crawl, the guide entering the index, further verified content/sitemap fetches, and updated performance evidence. Search Console submission and original-notice investigation are now complete. AI citations and future index decisions remain external outcomes.
+
+## Scheduled follow-up — December 3, 2026
+
+The single scheduled follow-up is complete. No public-access defect was found, and no application code or hosting configuration was changed or deployed. The one-time automation was deleted after completing this check; no ongoing monitoring remains scheduled.
+
+### Confirmed indexing progress
+
+Signed-in Search Console URL Inspection now reports both the homepage and the how-to guide as “URL is on Google” and “Page is indexed.” Both permit crawling and indexing, have a successful fetch, use Googlebot smartphone, and have matching user-declared and Google-selected canonical URLs.
+
+| URL | Last crawl displayed by Search Console | Change from December 1 inspection |
+| --- | --- | --- |
+| `https://amigoingbroke.me/` | December 1, 2026, 7:00:50 PM | A post-release crawl is now recorded; the previous recorded crawl was November 21. |
+| `https://amigoingbroke.me/how-it-works.html` | December 1, 2026, 3:00:33 AM | The guide is now indexed, replacing “Discovered - currently not indexed.” |
+
+Times above are transcribed as displayed in the signed-in browser. Both inspections associate the sitemap with the URL. No repeat indexing requests were submitted. The overview still shows three indexed and three excluded pages; aggregate reporting can lag individual URL Inspection, so those counts are not treated as evidence against the inspected guide's indexed status.
+
+Performance remains one impression, zero clicks, 0% CTR, and average position 3 in the selected three-month Web (text) report, with chart dates October 27–December 1, 2026. Query detail still shows no data. The sample remains too small to judge ranking or traffic effects. Public searches for `site:amigoingbroke.me` and the quoted domain plus cash returned no results through the available search tool; this limited result does not contradict Search Console's direct index confirmation.
+
+### Verified crawler comparison
+
+The retained sample now contains 1,537 unique parsed requests across ten overlapping/rotated log files, deduplicated by complete log line. The earliest record is still the separate April HTTP entry; recent HTTPS retention has rolled forward. The latest parsed record is December 3 at 19:38 UTC. Provider IP ranges were refreshed from the official sources listed above. Raw IP evidence remains private, and ordinary visitor details are not published.
+
+| Crawler | Verified requests after the November 30 deployment in this retained sample | Evidence |
+| --- | --- | --- |
+| Googlebot | 80 | 78 HTTP 200 and two 301 responses, including five root-page fetches, two guide fetches, one sitemap fetch, three robots fetches, and two explicit index.html redirects; remaining fetches are other resources. |
+| OAI-SearchBot | 9 | All returned 200 for robots.txt. This is up from one such verified request at the initial checkpoint; no verified content-page fetch was observed. |
+| GPTBot | 2 | Both returned 200 for sitemap.xml. GPTBot is a training crawler, not proof of OpenAI search ingestion. |
+| bingbot / PerplexityBot | 0 | No requests matching the published provider ranges were observed in this retained sample. |
+
+The total retained Googlebot count is 88, including eight pre-deployment requests. Rolling retention differs from the November 30 sample, so these are sample counts rather than lifetime totals. Unverified user-agent claims, including Google-InspectionTool claims that did not match the selected feed, were excluded; they are not automatically labeled spoofed or genuine. Synthetic public access tests are not counted as verified provider visits.
+
+The first hosting-log attempt timed out after 60 seconds; one retry completed successfully. Browser permission review initially timed out as well; its single retry succeeded and allowed the signed-in checks above. Neither transient failure indicated a public website defect.
+
+### Public release health
+
+All 23 public frontend files still match release bytes over HTTPS. All four sitemap URLs return 200 directly, robots.txt advertises the sitemap, and canonical 301 redirects preserve paths and query strings. The homepage returns the explanatory content for the six synthetic search/fetcher user agents tested. These health checks do not establish provider index inclusion on their own.
+
+The indexing milestone for the guide is achieved. More traffic evidence and actual AI retrieval/citations may develop over time, but no further change is justified by this check.

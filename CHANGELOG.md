@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — Confirm guide indexing and post-release recrawl
+
+- Search Console now confirms both the homepage and guide are indexed with their intended canonical URLs. Both have successful December 1 crawls after the release.
+- The scheduled review verified post-deployment Googlebot content/sitemap fetches and additional OAI-SearchBot robots fetches using current provider IP ranges. Public release files, sitemap, robots declaration, and redirects remain healthy. Performance remains one impression and zero clicks in the displayed reporting window.
+- Record full evidence and limitations in [search discoverability](docs/SEARCH_DISCOVERABILITY.md). No website changes were necessary. The completed single-use follow-up automation was deleted.
+
 ## 2026-12-01 — Complete Search Console submission and inspection
 
 - Google accepted the sitemap with Success status and four discovered pages. Confirm the HTTPS homepage is indexed with the intended canonical, and request a fresh crawl after the release.
